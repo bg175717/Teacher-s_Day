@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #636464, #eef2ff);
+  font-family: Arial, sans-serif;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.card {
+  width: 90%;
+  max-width: 500px; /* good for tablets/PC */
+  height: 70vh; /* adapt to screen height */
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.card.open .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.card-front {
+  background: #6c63ff;
+  color: white;
+  font-size: 2rem; /* scales with screen */
+  font-weight: bold;
+}
+
+.card-back {
+  background: #ffffff;
+  color: #333;
+  transform: rotateY(180deg);
+  font-size: 1.2rem; /* readable on mobile */
+  line-height: 1.6;
+}
